@@ -30,21 +30,24 @@ Both: takeaways come from the transcript only. Leave out the speaker's offhand j
 
 `npm run copy events/<slug>.json` → files appear in `linkedin/` and `xiaohongshu/`; the build **fails** on any limit breach. Send the `.md` files + photos to the user and **wait for approval per platform**.
 
-## 3a. Publish on LinkedIn (verified 2026-09-18)
-1. `linkedin.com/feed` → **Start a post** (the composer is a modal; its editor is a Quill `.ql-editor` **inside a shadow root** — `document.querySelector` won't see it, walk `shadowRoot`s).
-2. **Photos.** The Photo button opens the OS file picker (no `<input type=file>` in the DOM), which the extension cannot drive. Bridge instead:
-   - JS: append your own `<input type="file" multiple id="claude-bridge-upload" aria-label="claude bridge upload">` to `document.body`;
-   - `find` "file input 'claude bridge upload'" → `file_upload` both photos (lead first);
-   - JS: build a `DataTransfer` from `input.files`, dispatch `dragenter`/`dragover`/`drop` (bubbles, composed) on the `.ql-editor` found via shadow-root walk. `drop.defaultPrevented === true` means LinkedIn took them; wait 4 s and screenshot — thumbnails appear in upload order.
-   - **Video (checked 2026-09-20):** the drop bridge is refused for `video/mp4` (`drop.defaultPrevented === false`). Instead patch `HTMLInputElement.prototype.click` to swallow file-input clicks and record the element, click the composer's **Video** button, then `file_upload` into the recorded `<input accept="video/*">`; the "Editor" modal loads the clip → **Next**. The composer is now tiptap/ProseMirror (`.tiptap.ProseMirror`), not Quill.
+## 3a. Publish on LinkedIn (verified 2026-10-29)
+1. `linkedin.com/feed` → **Start a post** (the composer is a modal; its editor is now tiptap/ProseMirror `.tiptap.ProseMirror`, possibly inside a shadow root — walk `shadowRoot`s if `document.querySelector` misses it).
+2. **Photos and video — intercept the composer's own file input** (checked 2026-10-29; the old drag-and-drop bridge is now refused for photos too, `drop.defaultPrevented === false`). The Photo button opens the OS file picker, which the extension cannot drive:
+   - JS: patch `HTMLInputElement.prototype.click` so a `type=file` click is swallowed, the element gets `aria-label="claude captured input"` (appended hidden to `document.body` if detached) and is pushed to `window.__claudeInputs`;
+   - click the composer's **Add photo** icon (or **Video**) by coordinate; check `window.__claudeInputs` has one input (`accept` lists image + `video/*`, `multiple`);
+   - `find` "file input 'claude captured input'" → `file_upload` both photos, lead first;
+   - the "Editor" modal shows `1 of 2` in upload order → **Next** returns to the composer with both thumbnails.
 3. **Text.** Click the editor, `type` the `.txt` file. Do **not** press Escape afterwards — it opens "Save this post as a draft?"; if it appears, close it with its own × (never *Discard*).
 4. Verify with JS (`innerText.length` ≈ file length, starts/ends right) and one scroll-through screenshot showing text above, photos below.
 5. Click **Post** (bottom-right of the modal; `find` does not see it — use coordinates from the screenshot). Composer closes and the feed shows "New posts".
-6. Confirm on `linkedin.com/in/me/recent-activity/all/` — top post, both photos. Read `[data-urn^="urn:li:activity"]` for the id; the URL is `linkedin.com/feed/update/<urn>/`. Write it into `results.linkedin.url` for the analytics skill.
+6. Confirm on the activity page — `linkedin.com/in/me/recent-activity/all/` can show "Nothing to see for now"; open `linkedin.com/in/me/` first to get the real slug, then `/in/<slug>/recent-activity/all/`. Top post, "Just now", both photos.
+7. **Get the URL from the post's own menu, not the page HTML** (2026-10-29: the new post's urn was not in the DOM; the first `urn:li:activity` found was the *previous* post). JS: replace `navigator.clipboard.writeText` with a stub that stores the text in `window.__copied`; click the post's "Open control menu" (…) → **Copy link to post**; read `window.__copied` (an `lnkd.in/p/…` short link); navigate to it — the resolved URL contains `ugcPost-<id>`. Write `linkedin.com/feed/update/urn:li:ugcPost:<id>/` into `results.linkedin.url` for the analytics skill.
 
 ## 3b. Publish on 小红书 (verified 2026-09-18)
 Same page as `xiaohongshu-publish` (上传图文 → `file_upload` both photos into the `input[type=file]`, lead first → title → body from `.txt` without the hashtag line). Differences learned today:
 - **Topics: use the toolbar 「话题」 button, not a typed `#`.** Typed `#tag` + Return silently produced plain text this time (spaces were swallowed). Recipe per topic: click 「话题」 (`find` "话题 button") → `type` the name → wait 4–5 s (the picker shows 加载中 first) → **click the first row by coordinate** from a screenshot (`ref` clicks on the rows do not register). Verify after each with JS: `.tiptap-topic` count inside the editor whose rect width > 100.
+- **Body: paste, don't type** (2026-10-29). A long `type` of the body swallowed every space and line break after ~400 chars. Instead focus the editor, `cmd+a` + `Backspace` with real keys (JS `execCommand('delete')` did not clear it), then on `document.activeElement` dispatch a `ClipboardEvent('paste')` whose `DataTransfer` holds the `.txt` body as `text/plain`. Check: one `<p>` per line, the English quote keeps its spaces. Then add topics.
+- The picker's first row is not always the exact tag (`AI时代` → first row was `#AI时代答案在家里`); read the screenshot and click the exact match.
 - If plain `#text` sneaks in, `Backspace` it out at the caret and check `textContent` — chips are single atomic nodes, plain text is not.
 - 发布 → 发布成功 → note shows as 审核中 under 笔记管理; no public link until review passes.
 
