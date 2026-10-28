@@ -91,5 +91,38 @@
     "teams": {
       "title": "CITANZ Webinar - Your IT Career in the AI Era (Jerome Brown)"
     }
+  },
+  "recap": {
+    "photos": [
+      "assets/photos/2026-10-28-ai-careers-jerome-brown/01-group.jpg",
+      "assets/photos/2026-10-28-ai-careers-jerome-brown/02-speaker.jpg"
+    ],
+    "linkedin": {
+      "hook": "If AI writes the code, what is left for us? Jerome Brown (Mantel, Microsoft MVP) took that on at CITANZ Christchurch on Wednesday.",
+      "thanks_speaker": "Three things I took home:",
+      "takeaways": [
+        "Jerome no longer writes Terraform himself; AI is faster. What stays human is understanding why the business needs something.",
+        "Ask \"why\" several times, of several people, or IT keeps fixing cars someone pushes out of a second-storey window.",
+        "New to IT? Build a small project with AI in a weekend and publish it. It shows design skill better than years in a language."
+      ],
+      "closing": "\"AI is just a tool. In itself, it's neither good nor bad.\" — Jerome Brown"
+    },
+    "xiaohongshu": {
+      "title": "AI 都会写代码了，IT 人还剩什么？",
+      "hook": "周三晚上，基督城市中心 EPIC Innovation，Mantel 的 Jerome Brown 老师（Microsoft MVP）跟大家聊了个有点扎心的问题 👇\n他自己现在已经不手写 Terraform 了，AI 写得比他快、还更准。",
+      "body": "✨ 三句话带走\n🧭 代码交给 AI 越来越多，人剩下的价值是跟业务方聊清楚：到底要解决什么问题、为什么要做\n🚗 多问几遍「为什么」，多问几个人。不然 IT 永远在停车场修那些被人从二楼窗户推下来的新车\n🛠️ 新人 / 转行的：周末用 AI 做一个解决自己小问题的项目，放 GitHub，比「X 年 C# 经验」更能证明你会设计系统\n\n💬 「AI is just a tool. In itself, it's neither good nor bad.」\n\n现场 Q&A 也很实在：产品经理转开发怎么说服雇主？做得快反而被压价怎么办？IT 岗位以后会变少吗？",
+      "signoff": "周三晚上 pizza 配 AI 焦虑，听完反而没那么焦虑了 🍕🌙"
+    }
+  },
+  "results": {
+    "linkedin": {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7521286556385472513/",
+      "checked": "2026-10-29",
+      "source": "recap post published via composer; link from post menu → Copy link to post"
+    },
+    "xiaohongshu": {
+      "checked": "2026-10-29",
+      "source": "creator.xiaohongshu.com 发布成功 2026-10-29; 审核中, no public link yet"
+    }
   }
 }
