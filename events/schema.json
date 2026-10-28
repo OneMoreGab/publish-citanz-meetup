@@ -36,6 +36,31 @@
         "photo": {
           "type": "string",
           "description": "Path relative to repo root. Square image works best; it is cropped to a circle."
+        },
+        "linkedin": {
+          "type": "string",
+          "description": "Speaker's LinkedIn profile URL. When set, every LinkedIn post (announcement + recap) must @mention the speaker; the copy step adds the instruction to the .md and fails if the full name is missing from the text."
+        },
+        "community": {
+          "type": "object",
+          "description": "The speaker's own community (meetup group, user group, podcast…). When set, CITANZ supports it: LinkedIn posts @mention it (name must appear in the text — the copy step checks), and the announcement copy on every channel names it with its link.",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Exact name as it should appear in the text, e.g. 'Christchurch Azure User Group'"
+            },
+            "url": {
+              "type": "string",
+              "description": "Public page (meetup.com, website)"
+            },
+            "linkedin": {
+              "type": "string",
+              "description": "LinkedIn company/group page to @mention"
+            }
+          }
         }
       }
     },

@@ -24,7 +24,7 @@ docker compose run --rm build events/<event>.json  # same pipeline in the Playwr
 | how to change a template safely | `design/how-the-canva-design-was-measured.md` → edit spec → template → `npm run example` |
 | the click recipe for a platform | `.claude/skills/<platform>-publish/SKILL.md` (index: `.claude/skills/README.md`) |
 | what happened at a past event | `output/<slug>/report/`, `events/<slug>.json` `results` |
-| proof the pipeline still works | `npm test` (29 tests: engine, config, end-to-end build, validator rejections) |
+| proof the pipeline still works | `npm test` (31 tests: engine, config, end-to-end build, validator rejections) |
 | what to run next / why a topic ranks where it does | `topics/backlog.json` (candidates + speakers), `topics/schema.json` (fields), `config/topics.json` (weights) |
 | the launch video / promo animation | `promo/README.md` → `promo/index.html` (storyboard) · `node promo/render.mjs` (MP4/GIF) |
 
@@ -63,6 +63,7 @@ promo/             launch video: index.html (seekable WAAPI storyboard) + render
 - **WeChat group variants come from `config.wechat_groups`, never from separate prose:** local groups get `#接龙` as line 1 (WeChat needs it to start a 接龙) and the venue; the nationwide 大群 gets no `#接龙`, no address, online emphasis.
 - **Platform image standards are exports, not re-designs:** `meta.exports` pads the finished poster onto the platform's canvas (小红书 3:4) with the brand colour; never rescale or crop.
 - **Channel folders are wiped and rebuilt on every copy run** so a renamed/removed file can't survive with stale content (e.g. an old venue).
+- **LinkedIn always @mentions the speaker and supports the speaker's own community** when we know them (`speaker.linkedin`, `speaker.community`): the copy step writes 「发布时 @提及」 lines at the top of each LinkedIn `.md` and fails if a name is missing from the text. Other channels name the community with its link.
 - **Hand-off ownership:** LinkedIn + 小红书 → CITANZ marketing (they get `linkedin/`, `xiaohongshu/`); meetup.com, WeChat, Teams → organiser.
 - **Recaps:** LinkedIn ≤ 900 chars (hook + 3 takeaways + 1 quote); 小红书 title ≤ 20 / body ≤ 1000 / topics ≤ 10, local casual voice. Thanks/hashtags come from templates. `recap` block in the event JSON; photos in `assets/photos/<slug>/` (git-ignored), first = lead.
 - **Every public post ends with the CTA from `config.cta`** asking what to cover next and who wants to speak. Announcements bring almost no RSVPs (1 click, 2026-09-16); their real job is topic + speaker discovery. Replies go into `results.feedback` and become `next_topics` evidence.
@@ -74,7 +75,7 @@ promo/             launch video: index.html (seekable WAAPI storyboard) + render
 - **Fixed process = code, judgement = skill.** Never re-derive setup/render/validate in prompts.
 
 ## Verify a change
-0. `npm test` must pass (29 tests; it builds the example and asserts on every hand-off file, the 3:4 export, WeChat variants, limits, and that the validator rejects long/orphan titles).
+0. `npm test` must pass (31 tests; it builds the example and asserts on every hand-off file, the 3:4 export, WeChat variants, limits, and that the validator rejects long/orphan titles).
 1. `npm run example` prints `OK: …` and `wrote output/2026-08-26-blockchain/{…}` with no TODO list.
 2. Compare `output/2026-08-26-blockchain/*.png` with `docs/images/*` (regenerate those previews if the design legitimately changed).
 3. Poster/fit/validator changes: also try an ~85-char title and a 3-line venue — the FAIL message must name the block and say *reword*.

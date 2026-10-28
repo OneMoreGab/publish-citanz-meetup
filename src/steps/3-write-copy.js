@@ -101,8 +101,25 @@ const attach = (channel) => {
   else missing.add(`${channel}: poster ${path.relative(ROOT, src)} not found — run render.js first`);
 };
 
+// LinkedIn: when we know the speaker's profile, the post must @mention them; when the speaker runs
+// their own community, we support it the same way (decided 2026-10-29). A mention can't live in
+// pasted text, so the .md carries the instruction and the build checks each name is in the text
+// for the publisher to turn into the @mention.
+const community = ev.speaker?.community;
+const mentions = [
+  ev.speaker?.linkedin && { name: ev.speaker.name, url: ev.speaker.linkedin },
+  community?.name && { name: community.name, url: community.linkedin || community.url },
+].filter(Boolean);
+const mentionNote = mentions.length
+  ? mentions.map(m => `> **发布时 @提及：** 把正文里的 **${m.name}** 换成 @提及 —— composer 里输入 \`@${m.name}\`，从下拉里选 ${m.url || '对应的主页'}。`).join('\n') + '\n\n'
+  : '';
+const checkMention = (label, text) => {
+  for (const m of mentions)
+    if (!plainText(text).includes(m.name)) missing.add(`${label}: "${m.name}" is not in the text — LinkedIn posts must @mention the speaker and the speaker's community; keep the exact name in the prose`);
+};
 const liMd = fill(tpl('linkedin.md'), ctx, 'linkedin');
-write('linkedin', nameFor('linkedin'), liMd); attach('linkedin');
+checkMention('linkedin post', liMd);
+write('linkedin', nameFor('linkedin'), mentionNote + liMd); attach('linkedin');
 write('linkedin', nameFor('linkedin', 'txt'), plainText(liMd));
 checkLimits('linkedin post', 'linkedin', { body: plainText(liMd) });
 const xhsMd = fill(tpl('xiaohongshu.md'), ctx, 'xiaohongshu');
@@ -144,7 +161,8 @@ if (ev.recap?.linkedin) {
     recap_next_line: ev.recap.next_line || cfg.recap.next_line };
   const recapName = cfg.handoff_naming.recap_pattern.replace('{channel}', cfg.handoff_naming.channel_labels.linkedin).replace('{topic}', topic).replace('{date}', evDate);
   const recapMd = fill(tpl('linkedin-recap.md'), rctx, 'linkedin-recap');
-  write('linkedin', recapName, recapMd);
+  checkMention('linkedin recap', recapMd);
+  write('linkedin', recapName, mentionNote + recapMd);
   write('linkedin', recapName.replace(/\.md$/, '.txt'), plainText(recapMd));
   checkLimits('linkedin recap', 'linkedin', { body: plainText(recapMd) });
   if (ev.recap.xiaohongshu) {

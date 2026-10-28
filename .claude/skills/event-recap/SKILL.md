@@ -22,6 +22,8 @@ Put prose into `events/<slug>.json` → `recap`:
   "xiaohongshu": { "title": "≤20 字", "hook": "…", "body": "…", "signoff": "…" }
 }
 ```
+**Speaker's community:** if `speaker.community` is set, the LinkedIn recap must name it (the build checks) and the 小红书 recap should too — a one-line plug, e.g. "Jerome also runs X — worth joining".
+
 **LinkedIn** (learned 2026-09-18 — a 2,500-char draft was rejected as "too long, no focus"): **≤ 900 chars**. One question-style hook naming the speaker and CITANZ, **three** one-sentence takeaways, one verbatim speaker quote as closer. Thanks/hashtags come from the template — don't write them.
 
 **小红书** (learned 2026-09-18 — "要 local 一点，fancy 一点"): title ≤ 20 chars as a question or a claim; hook names the venue/suburb and the speaker casually (「UC 的 Ke He 老师」); body = ✨ 三句话带走 with one emoji per point + 💬 one quote + a Q&A teaser line; signoff is a local, slightly cheeky line (「这种周四晚上，比刷手机值 🌙」). No markdown. Count with Python `len()` — the platform counts code points, not bytes. Body ≤ 1000 incl. topics, topics ≤ 10.
@@ -37,7 +39,7 @@ Both: takeaways come from the transcript only. Leave out the speaker's offhand j
    - click the composer's **Add photo** icon (or **Video**) by coordinate; check `window.__claudeInputs` has one input (`accept` lists image + `video/*`, `multiple`);
    - `find` "file input 'claude captured input'" → `file_upload` both photos, lead first;
    - the "Editor" modal shows `1 of 2` in upload order → **Next** returns to the composer with both thumbnails.
-3. **Text.** Click the editor, `type` the `.txt` file. Do **not** press Escape afterwards — it opens "Save this post as a draft?"; if it appears, close it with its own × (never *Discard*).
+3. **Text.** Click the editor, `type` the `.txt` file, then **turn every name listed under 「发布时 @提及」 at the top of the `.md` into a real @mention** (speaker, and the speaker's community page): select the plain name, type `@` + the name, wait for the dropdown, pick the row whose profile matches the URL in the note; verify the mention renders as a link chip. Never post without them when the `.md` lists any. Do **not** press Escape afterwards — it opens "Save this post as a draft?"; if it appears, close it with its own × (never *Discard*).
 4. Verify with JS (`innerText.length` ≈ file length, starts/ends right) and one scroll-through screenshot showing text above, photos below.
 5. Click **Post** (bottom-right of the modal; `find` does not see it — use coordinates from the screenshot). Composer closes and the feed shows "New posts".
 6. Confirm on the activity page — `linkedin.com/in/me/recent-activity/all/` can show "Nothing to see for now"; open `linkedin.com/in/me/` first to get the real slug, then `/in/<slug>/recent-activity/all/`. Top post, "Just now", both photos.
@@ -53,6 +55,6 @@ Same page as `xiaohongshu-publish` (上传图文 → `file_upload` both photos i
 
 ## Don'ts
 - Don't post without the user's explicit "发" / "post" on the final text.
-- Don't tag people (`@`) or the speaker — the speaker may not want the visibility; ask.
+- Don't tag anyone (`@`) except the speaker and the speaker's community listed in the `.md` — those are **always** tagged on LinkedIn (rule since 2026-10-29). Other attendees: never.
 - Don't try computer-use on the file picker: Chrome is read-only there.
 - Don't post the 小红书 recap as a straight translation of the LinkedIn one — different audience, different voice.
