@@ -13,6 +13,8 @@ If the user hasn't sent them yet, ask — `output/<slug>/POST-EVENT.md` lists th
 - Transcript: Teams exports a `.docx` with 6–8 giant paragraphs. Extract text with `unzip -p file.docx word/document.xml`, pull `<w:t>` runs, split on speaker turns (`Name   m:ss`). Keep only the speaker's substantive turns; skip the pre-talk chatter.
 - Photos: the user says which is the lead. Save EXIF-corrected, ≤ 2048 px long side, to `assets/photos/<slug>/01-….jpg`, `02-….jpg` (git-ignored). LinkedIn shows the **first** photo largest; 4:3 displays in full.
 
+- **Motion first (rule since 2026-10-29):** LinkedIn and 小红书 get a moving image whenever one exists — Live Photos / short clips from the organiser, or an animated version of the photos. Ask for them (`POST-EVENT.md` lists them) before falling back to stills. 小红书: Live Photo / 实况 (see the `guizang-social-card-skill` for Live-Photo cards) or a video note; LinkedIn: MP4 (the video recipe in 3a) or GIF (accepted as an image).
+
 ## 2. Write the recaps (the only judgement step)
 Put prose into `events/<slug>.json` → `recap`:
 ```json

@@ -20,6 +20,9 @@ Publishing is public — do it only when the user asked for it in chat.
 
 The build already guarantees the first three. The skill's job is the clicks.
 
+## Motion first (rule since 2026-10-29)
+Announcement and recap alike: if an animated poster / short clip / Live Photo exists for the event, post that instead of (or as the first item before) the static `.xhs.png` — a video note (上传视频) or 实况 images. Only use the static poster when no motion asset exists, and say so to the user.
+
 ## Recipe
 1. Open `https://creator.xiaohongshu.com/publish/publish?source=official` → tab **上传图文** (2nd tab, ~x=343,y=80 at 1536 wide).
 2. `find` "file input accepting images" → `file_upload` the `.xhs.png`. Wait 5 s; the phone preview on the right shows it. Dismiss the "图片可以编辑啦" tip (**我知道了**).
