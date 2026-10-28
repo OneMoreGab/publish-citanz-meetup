@@ -20,6 +20,13 @@ Publishing is public — do it only when the user asked for it in chat.
 
 The build already guarantees the first three. The skill's job is the clicks.
 
+## ⚠️ Never click by coordinate on 笔记管理 (incident 2026-10-29)
+The note-manager list puts **删除** icons on every card's hover bar, and the Chrome viewport can change width between calls (1094 → 1512 that day). One click from a stale screenshot landed on a card's action bar; the note count went 16 → 13 and 《秦远》《好体验的nz物流》 + one more were gone. 小红书 says 删除后将无法恢复.
+- On `creator.xiaohongshu.com/new/note-manager`: **read only** (`get_page_text` / JS). No `left_click` by coordinate, ever. To open a note, get its link another way (the public profile on `www.xiaohongshu.com`, or ask the user to share it from the app).
+- Anywhere on 小红书: take a **fresh** screenshot immediately before every coordinate click, and re-take it if the reported frame size changed.
+- If a 删除笔记 dialog appears: click **取消** by `find` ref, then stop and tell the user.
+- Comments on a note: ask the user to post them from the phone app unless a safe link to the note page is in hand.
+
 ## Motion first (rule since 2026-10-29)
 Announcement and recap alike: if an animated poster / short clip / Live Photo exists for the event, post that instead of (or as the first item before) the static `.xhs.png` — a video note (上传视频) or 实况 images. Only use the static poster when no motion asset exists, and say so to the user.
 
