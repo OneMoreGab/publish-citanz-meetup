@@ -1,0 +1,79 @@
+# readme-kit spec · primary = CITANZ brand blue (templates/posters/*, promo/index.html --blue #008FFF);
+# accent = promo/index.html --orange #F24E1E (the "Run your own." scene)
+name: CITANZ Meetup Generator
+kicker: Community events · Node + Playwright · offline
+glyph: "C"
+tagline: One event file in. Two posters, seven ready-to-paste posts and one hand-off folder per person out.
+tags: [landscape + portrait posters, "LinkedIn · 小红书 · meetup · WeChat · Teams", typography validator, AI skills for publishing]
+colors:
+  primary: "#008FFF"
+  accent: "#F24E1E"
+
+architecture:
+  title: You write one file; the tool owns everything else
+  columns:
+    - title: You write
+      arrow: read by
+      items:
+        - {name: events/<event>.json, note: "Title, speaker, date, venue, sponsors, the prose", highlight: true}
+        - {name: assets/speakers/, note: "One square speaker photo"}
+    - title: Fixed parts
+      arrow: fill
+      items:
+        - {name: config/citanz.json, note: "Fee, schedule, hashtags, who posts where"}
+        - {name: templates/posters/, note: "HTML + CSS per poster size, plus fit.js"}
+        - {name: templates/copy/, note: "One Markdown template per channel"}
+    - title: Pipeline
+      arrow: writes
+      items:
+        - {name: 1-render-posters.js, note: "Headless Chromium renders the HTML to PNG", highlight: true}
+        - {name: 2-validate-posters.js, note: "Overflow, overlap, orphan words: fail = reword"}
+        - {name: 3-write-copy.js, note: "Fills each channel's template"}
+    - title: Hand-off pack
+      items:
+        - {name: output/<event>/, note: "One folder per channel, poster + copy inside", highlight: true}
+        - {name: POST-EVENT.md, note: "What to collect after the night"}
+  caption: Deterministic code does the rendering and checking. AI skills only write prose and drive the browser for publishing.
+
+flow:
+  title: One meetup, start to finish
+  steps:
+    - {title: Copy the example, text: "events/example.json → events/<date>-<topic>-<speaker>.json"}
+    - {title: Add a photo, text: "Square, face centred. It becomes a circle."}
+    - {title: Fill the facts, text: "Title, date, venue, sponsors, links, the prose."}
+    - {title: npm run build, text: "Render, validate, write copy. About 4 seconds."}
+    - {title: Fix what it names, text: "A FAIL names the text to reword. Never the template."}
+    - {title: Forward folders, text: "linkedin/ and xiaohongshu/ to marketing; the rest you post."}
+
+stats:
+  title: What one build produces (events/example.json)
+  tiles:
+    - {value: "24", label: "files in the hand-off pack"}
+    - {value: "5", label: "channels, one folder each"}
+    - {value: "31", label: "tests, all passing (npm test, ~11 s)"}
+    - {value: "4 s", label: "warm build time; 11.7 s on a fresh clone incl. npm install"}
+  bars_title: "Files per channel folder"
+  bars:
+    - {label: "linkedin/", value: 5, highlight: true}
+    - {label: "wechat/ (3 group variants)", value: 4}
+    - {label: "xiaohongshu/", value: 3}
+    - {label: "meetup/", value: 3}
+    - {label: "teams/", value: 2}
+  source: "Counted in output/2026-08-26-blockchain/ after npm run example on a fresh clone, 2026-12-05 (macOS, Node 23.9)."
+
+terminal:
+  title: Fresh clone, first build
+  lines:
+    - "$ git clone https://github.com/GabrielPower1969/citanz-meetup-generator.git"
+    - "$ cd citanz-meetup-generator && npm run example"
+    - "> node src/build.js events/example.json"
+    - "[env] installing npm dependencies…"
+    - "added 31 packages in 2s"
+    - "wrote output/2026-08-26-blockchain/2026-08-26-blockchain.landscape.png (2400x1256)"
+    - "  title: 2 lines, font 42.4px, narrowest line 86% of widest"
+    - "  venue: 2 lines, font 18.7px, narrowest line 89% of widest"
+    - "wrote output/2026-08-26-blockchain/2026-08-26-blockchain.portrait.png (3174x4488)"
+    - "  + .xhs.png (3:4 canvas for platform upload)"
+    - "…"
+    - "OK: no overflow, no clipping, no overlaps, all images loaded"
+    - "wrote output/2026-08-26-blockchain/{linkedin,xiaohongshu,meetup,wechat,teams}/"
