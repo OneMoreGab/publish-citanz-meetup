@@ -70,8 +70,8 @@ House rules (fee, 18:00 doors / 18:30 start, thank-you line, hashtags) live in [
 ## 4 · Install
 
 ```bash
-git clone https://github.com/GabrielPower1969/citanz-meetup-generator.git
-cd citanz-meetup-generator
+git clone https://github.com/GabrielPower1969/publish-citanz-meetup.git
+cd publish-citanz-meetup
 npm run example          # first run installs dependencies + a headless browser (~100 MB), then builds the example
 open output/2026-08-26-blockchain/
 ```

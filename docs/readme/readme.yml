@@ -64,7 +64,7 @@ stats:
 terminal:
   title: Fresh clone, first build
   lines:
-    - "$ git clone https://github.com/GabrielPower1969/citanz-meetup-generator.git"
+    - "$ git clone https://github.com/GabrielPower1969/publish-citanz-meetup.git"
     - "$ cd citanz-meetup-generator && npm run example"
     - "> node src/build.js events/example.json"
     - "[env] installing npm dependencies…"
