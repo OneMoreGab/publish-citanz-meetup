@@ -17,7 +17,7 @@
 
 MIT 开源，Node + Playwright + Claude Code，换个 config 就能给任何社区用。视频里展示的就是 8 月区块链那场的真实海报～
 
-GitHub：GabrielPower1969/citanz-meetup-generator
+GitHub：OneMoreGab/citanz-meetup-generator
 如果它能帮你省下一个周三晚上，给个 ⭐ 就是对开源组织者最好的奖励🙏
 
 #开源 #新西兰华人 #基督城 #程序员日常 #AI效率工具 #ClaudeCode #社区运营 #自动化 #新西兰IT #独立开发

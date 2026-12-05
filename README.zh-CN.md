@@ -48,7 +48,7 @@
 ## 2. 快速开始
 
 ```bash
-git clone https://github.com/GabrielPower1969/citanz-meetup-generator.git
+git clone https://github.com/OneMoreGab/citanz-meetup-generator.git
 cd citanz-meetup-generator
 npm run example          # 第一次会自动装依赖和一个无头浏览器（约 100 MB），然后生成示例
 open output/2026-08-26-blockchain/
